@@ -6,16 +6,29 @@
 - **Legal / Brand Name:** Knight Riders Safety Solutions (KRSS)
 - **Website:** http://krssgroupindia.com/
 - **Headquarters:** Niharika, Thane (West), Maharashtra, India
-- **Service Footprint:** Thane, Mumbai Metropolitan Region, Maharashtra, and metro / tier-2 / tier-3 cities across India (approved by multi-state governments)
+- **Service Footprint:** Thane, Mumbai Metropolitan Region (Mumbai, Navi Mumbai, Kalyan-Dombivli, Panvel, Raigad), Palghar, Konkan, Pune, Nashik, Nagpur, Maharashtra, and pan-India multi-state approvals
 - **Credentials:** PSARA Licensed, MSME Registered, leadership drawn from retired police (IPS) and para-military (NCB, CISF) officers
 - **Contact Email:** sales@krss.co.in
 - **Contact Numbers:** +91 90042 60085 (Siddharth Bhatia, CEO / WhatsApp), +91 97691 32915 (Prem Shankar Dorai, COO), +91 88793 66804
 
-## Core Services
+## Core Pages
 - [Home](http://krssgroupindia.com/): Overview of KRSS protection capabilities, 72-hour OJT training, 24x7 vigilance, field operations video, FAQs, and client portfolio.
-- [About Us](http://krssgroupindia.com/about.html): Motto, vision, statutory credentials, leadership team (Vijay Bhatia, B. N. Raut IPS Retd., Siddharth Bhatia, Ronald J David), and 21 enterprise clients across infrastructure, real estate, logistics, manufacturing, energy, healthcare, and education.
+- [About Us](http://krssgroupindia.com/about.html): Motto, vision, statutory credentials, leadership team (Vijay Bhatia, B. N. Raut IPS Retd., Siddharth Bhatia, Ronald J David), and enterprise clients across infrastructure, real estate, logistics, manufacturing, energy, healthcare, and education.
 - [Security Services](http://krssgroupindia.com/security.html): Manned guarding, gate operations & access control, 72-hour OJT & daily combat drills, periodic security audits, mobile night patrolling, electronic systems (CCTV, baggage scanners, DFMD, HHMD) with trained operators, and Emergency Response Team.
 - [Facility Management](http://krssgroupindia.com/facility.html): Janitorial & housekeeping teams, electricians, plumbers, HVAC technicians, plant operators (DG sets, lifts, STP, WTP), gardeners, and scheduled pest control.
-- [Fire Safety & Emergency Response](http://krssgroupindia.com/fire-safety.html): Classroom and live fire safety training (chemistry & classes of fire, fire protection systems, industrial fire risks, extinguisher selection, hydrant & hose-reel operation) and 24/7 Emergency Response Team (evacuation, first aid, rescue, fire fighting, bomb-threat response, liaison with authorities).
+- [Fire Safety & Emergency Response](http://krssgroupindia.com/fire-safety.html): Classroom and live fire safety training, fire warden training, live fire drills, office evacuation drills, and 24/7 Emergency Response Team (ERT).
 - [Operations Gallery](http://krssgroupindia.com/gallery.html): Photographs and video of guard training, fire drills, emergency response, and facility management teams.
 - [Contact Us](http://krssgroupindia.com/contact.html): Direct phone, email, WhatsApp, and online service enquiry form.
+
+## Specialized Verticals
+- [Residential & Housing Society Security](http://krssgroupindia.com/residential-society-security.html): CHS security guards, townships, gated communities, bungalows & handover security.
+- [Corporate & IT Park Security](http://krssgroupindia.com/security-for-corporate-offices.html): Office security guards, reception front desk, visitor management, CCTV & baggage scanner operators.
+- [Industrial, MIDC & Warehouse Security](http://krssgroupindia.com/industrial-warehouse-security.html): Factory guards, pharma & chemical plant security, logistics parks across 29 MIDC & Bhiwandi hubs.
+- [Builder & Construction Site Security](http://krssgroupindia.com/security-for-builders.html): Excavation & material gate guarding, sample flat & sales lounge security, redevelopment sites.
+- [Integrated Facility Management (IFM)](http://krssgroupindia.com/integrated-facility-management.html): Single-vendor security, soft services, hard MEP maintenance & compliance.
+- [Housekeeping & Janitorial Services](http://krssgroupindia.com/housekeeping-services.html): Office, corporate, society, mall & hospital housekeeping teams, deep cleaning & pantry boys.
+- [Facade & High-Rise Glass Cleaning](http://krssgroupindia.com/facade-cleaning.html): Rope access, gondola/BMU facade cleaning, ACP cladding & exterior tower washes.
+- [Solar Plant Security](http://krssgroupindia.com/solar-plant-security.html): Solar park, farm & MSKVY 2.0 substation perimeter security across 32 Maharashtra districts.
+
+## Regional Location Hubs
+- [Thane](http://krssgroupindia.com/security-services-thane.html) | [Mumbai](http://krssgroupindia.com/security-services-mumbai.html) | [Ghatkopar, Vikhroli & Powai](http://krssgroupindia.com/security-services-ghatkopar.html) | [Mulund & Bhandup](http://krssgroupindia.com/security-services-mulund.html) | [Chembur](http://krssgroupindia.com/security-services-chembur.html) | [Navi Mumbai & Vashi](http://krssgroupindia.com/security-services-navi-mumbai.html) | [Kalyan & Dombivli](http://krssgroupindia.com/security-services-kalyan-dombivli.html) | [Panvel & Raigad](http://krssgroupindia.com/security-services-raigad.html) | [All Areas Across Maharashtra & Konkan](http://krssgroupindia.com/areas-we-serve.html)
