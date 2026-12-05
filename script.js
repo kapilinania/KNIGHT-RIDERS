@@ -242,8 +242,9 @@ if (carousel) {
       }
 
       if (progress) {
-        progress.style.width =
-          (100 * (index + 1) / max) + "%";
+        progress.style.transform =
+          `scaleX(${(index + 1) / max})`;
+        progress.style.transformOrigin = "left";
       }
 
       slides.forEach((slide, i) => {
@@ -782,28 +783,33 @@ if (tiles.length) {
   function buildSlider() {
     if (isStopped) return;
 
+    // Read layout metrics once before DOM writes to prevent forced reflow
+    const vpWidth = viewport.clientWidth || window.innerWidth;
+    const vw = window.innerWidth;
+    step = vw <= 600 ? 148 : vw <= 900 ? 171 : 201;
+    const baseWidth = sourceCards.length * step;
+    const repeats = Math.max(1, Math.ceil((vpWidth + 160) / baseWidth));
+    width = baseWidth * repeats;
+
     track.style.setProperty("animation", "none", "important");
     track.style.setProperty("transition", "none", "important");
 
-    group.replaceChildren(...sourceCards.map(el => el.cloneNode(true)));
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < repeats; r++) {
+      sourceCards.forEach(el => {
+        const copy = el.cloneNode(true);
+        if (r > 0) {
+          copy.setAttribute("aria-hidden", "true");
+          const img = copy.querySelector("img");
+          if (img) img.alt = "";
+        }
+        frag.appendChild(copy);
+      });
+    }
+    group.replaceChildren(frag);
 
     for (const old of Array.from(track.children)) {
       if (old !== group) old.remove();
-    }
-
-    let loops = 0;
-    while (
-      group.getBoundingClientRect().width < viewport.clientWidth + 160 &&
-      loops < 20
-    ) {
-      sourceCards.forEach(el => {
-        const copy = el.cloneNode(true);
-        copy.setAttribute("aria-hidden", "true");
-        const img = copy.querySelector("img");
-        if (img) img.alt = "";
-        group.append(copy);
-      });
-      loops++;
     }
 
     const duplicate = group.cloneNode(true);
@@ -813,12 +819,6 @@ if (tiles.length) {
       img.alt = "";
     });
     track.appendChild(duplicate);
-
-    width = group.getBoundingClientRect().width || 1;
-    const first = group.children[0];
-    const second = group.children[1];
-    step = first && second ? second.offsetLeft - first.offsetLeft : 201;
-    if (step <= 0) step = 201;
 
     offset = ((offset % width) + width) % width;
     draw();
@@ -1301,43 +1301,5 @@ if (yearElement) {
 
   updateButton();
 })();
-
-
-/* =====================================================
-   BACKGROUND IDLE ASSET PRELOADER
-   Loads first-screen content immediately; gently
-   warms remaining lazy images in the background
-   once initial load finishes.
-===================================================== */
-
-window.addEventListener("load", () => {
-  const warmBackgroundAssets = () => {
-    const lazyImages = Array.from(
-      document.querySelectorAll('img[loading="lazy"]')
-    );
-
-    let idx = 0;
-    const loadNext = () => {
-      if (idx >= lazyImages.length) return;
-      const img = lazyImages[idx++];
-      if (!img.complete) {
-        img.loading = "eager";
-      }
-      if ("requestIdleCallback" in window) {
-        requestIdleCallback(loadNext, { timeout: 600 });
-      } else {
-        setTimeout(loadNext, 60);
-      }
-    };
-
-    loadNext();
-  };
-
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(warmBackgroundAssets, { timeout: 1500 });
-  } else {
-    setTimeout(warmBackgroundAssets, 400);
-  }
-}, { once: true });
 
 

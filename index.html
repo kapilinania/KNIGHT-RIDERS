@@ -42,7 +42,7 @@
 <link rel="preload" as="image" href="assets/hero-bg-fast.webp" media="(min-width: 801px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-bg-mobile.webp" media="(max-width: 800px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/krss-emblem-116.webp" fetchpriority="high">
-<link rel="preload" as="style" href="style.min.css?v=krss-fast-1">
+<link rel="preload" as="style" href="style.min.css?v=krss-fast-2">
 <style id="krss-critical-css">
 :root{--navy:#0b1941;--deep:#06112d;--blue:#2448a6;--gold:#d6ac54;--gold2:#f1d58c;--ink:#18264a;--muted:#62718a;--bg:#f7f8fc;--border:#e2e7ef;--white:#fff;--shadow:0 20px 55px rgba(11,25,65,.085)}
 *{box-sizing:border-box}
@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer}
 .header .krss-header-logo img{width:58px;height:58px;flex:0 0 58px;object-fit:contain;margin-left:-50px;border-radius:50%}
 .header .krss-logo-text{display:flex;flex-direction:column;min-width:0}
 .header .krss-logo-text strong{font-family:Manrope,system-ui,-apple-system,sans-serif;font-size:32px;font-weight:800;line-height:1.12;letter-spacing:-.045em;color:var(--navy);white-space:nowrap;display:block}
-.header .krss-logo-text small{font-size:12px;line-height:1.5;letter-spacing:.08em;color:#7a8396;font-weight:800;margin-top:3px;white-space:nowrap;display:block}
+.header .krss-logo-text small{font-size:12px;line-height:1.5;letter-spacing:.08em;color:#586377;font-weight:800;margin-top:3px;white-space:nowrap;display:block}
 .navlinks{display:flex;align-items:center;gap:25px}
 .navlinks a{font-size:13px;font-weight:800;color:#243355;transition:color .2s}
 .navlinks a:hover,.navlinks a.active{color:var(--blue)}
@@ -80,7 +80,9 @@ button{font:inherit;cursor:pointer}
 .eyebrow:before{content:'';height:2px;width:27px;background:var(--gold)}
 .light-eyebrow{color:#eecb73}
 .hero{position:relative;min-height:680px;display:flex;align-items:center;overflow:hidden;color:#fff;background:var(--deep)}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%),url('assets/hero-bg-fast.webp') center 40%/cover}
+.hero-bg{position:absolute;inset:0;background:var(--deep)}
+.hero-bg picture,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,15,41,.97) 0%,rgba(6,19,52,.88) 42%,rgba(6,19,52,.35) 100%);pointer-events:none}
 .hero-content{position:relative;padding:125px 0 150px;max-width:800px}
 .hero h1{margin-bottom:25px}
 .hero h1 span{color:var(--gold2)}
@@ -94,17 +96,17 @@ button{font:inherit;cursor:pointer}
 .trust-icon{width:44px;height:44px;flex:0 0 44px;background:#eef2fb;color:var(--blue);border-radius:10px;display:grid;place-items:center;font-size:22px}
 .krss-icon{display:inline-grid;place-items:center}
 .krss-icon svg{height:23px;width:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.reveal{opacity:0;transform:translateY(28px);transition:.7s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .reveal.visible{opacity:1;transform:none}
 main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic-size:auto 560px}
 @media(max-width:1100px){.header .krss-header-logo img{margin-left:0}.header .krss-logo-text strong{font-size:22px}.header .krss-logo-text small{font-size:10px}}
 @media(max-width:1080px){.navlinks{gap:15px}.navlinks a{font-size:12px}.header .btn{display:none}}
-@media(max-width:800px){.topbar{display:none}.header .navwrap{min-height:72px;gap:10px}.header .krss-header-logo{flex:1 1 auto;width:auto;min-width:0;max-width:calc(100% - 52px);gap:9px}.header .krss-header-logo img{width:53px;height:53px;flex:0 0 43px;margin-left:0!important}.header .krss-logo-text strong{font-size:clamp(22px,4.5vw,21px);line-height:1.15;letter-spacing:-.045em}.header .krss-logo-text small{font-size:clamp(9px,2.1vw,9px);letter-spacing:.04em;line-height:1.5}.header .menu-toggle{display:block;flex:0 0 auto;margin-left:auto;padding:7px;font-size:25px}.navlinks{display:none;position:absolute;top:73px;left:0;right:0;background:#fff;padding:20px 24px 26px;box-shadow:0 20px 25px #08122e20;flex-direction:column;align-items:flex-start;gap:0}.navlinks.open{display:flex}.navlinks a{width:100%;padding:13px 3px;font-size:15px;border-bottom:1px solid var(--border)}.hero{min-height:600px}.hero-content{padding:80px 0 120px}.hero-bg{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66)),url('assets/hero-bg-mobile.webp') center/cover}.trust-inner{grid-template-columns:repeat(2,1fr);gap:10px}.trust-item{border:0;padding:10px;font-size:12px}}
+@media(max-width:800px){.topbar{display:none}.header .navwrap{min-height:72px;gap:10px}.header .krss-header-logo{flex:1 1 auto;width:auto;min-width:0;max-width:calc(100% - 52px);gap:9px}.header .krss-header-logo img{width:53px;height:53px;flex:0 0 43px;margin-left:0!important}.header .krss-logo-text strong{font-size:clamp(22px,4.5vw,21px);line-height:1.15;letter-spacing:-.045em}.header .krss-logo-text small{font-size:clamp(9px,2.1vw,9px);letter-spacing:.04em;line-height:1.5}.header .menu-toggle{display:block;flex:0 0 auto;margin-left:auto;padding:7px;font-size:25px}.navlinks{display:none;position:absolute;top:73px;left:0;right:0;background:#fff;padding:20px 24px 26px;box-shadow:0 20px 25px #08122e20;flex-direction:column;align-items:flex-start;gap:0}.navlinks.open{display:flex}.navlinks a{width:100%;padding:13px 3px;font-size:15px;border-bottom:1px solid var(--border)}.hero{min-height:600px}.hero-content{padding:80px 0 120px}.hero-bg img{object-position:center}.hero-bg::after{background:linear-gradient(90deg,rgba(4,15,41,.94),rgba(4,15,41,.66))}.trust-inner{grid-template-columns:repeat(2,1fr);gap:10px}.trust-item{border:0;padding:10px;font-size:12px}}
 @media(max-width:540px){.container{width:min(100% - 34px,1200px)}h1{font-size:2.6rem}.hero p{font-size:15px}.hero-actions{gap:9px}.btn{padding:11px 15px;font-size:12px}.trust-inner{padding:13px}.trust-item{gap:7px;font-size:11px}.trust-icon{width:33px;height:33px;flex-basis:33px}.hero-mark{font-size:135px;right:-20px;bottom:-42px}}
 @media(max-width:380px){.header .krss-header-logo{gap:7px}.header .krss-header-logo img{width:36px;height:36px;flex-basis:36px}.header .krss-logo-text strong{font-size:15px}.header .krss-logo-text small{font-size:7px;letter-spacing:0}.header .menu-toggle{font-size:23px}}
 </style>
-<link rel="stylesheet" href="style.min.css?v=krss-fast-1" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="style.min.css?v=krss-fast-1"></noscript>
+<link rel="stylesheet" href="style.min.css?v=krss-fast-2" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="style.min.css?v=krss-fast-2"></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 
@@ -418,7 +420,12 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
 ============================================ -->
 
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg">
+    <picture>
+      <source media="(max-width: 800px)" srcset="assets/hero-bg-mobile.webp">
+      <img src="assets/hero-bg-fast.webp" alt="" width="1200" height="551" fetchpriority="high" decoding="sync" loading="eager">
+    </picture>
+  </div>
 
   <div class="container">
     <div class="hero-content">
@@ -530,7 +537,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
         <div class="photo">
           <img src="assets/security-team-hq.webp"
                alt="KRSS uniformed security guards"
-               loading="lazy" decoding="async" width="935" height="1200">
+               loading="lazy" decoding="async" width="720" height="924">
         </div>
 
         <div class="info">
@@ -550,7 +557,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
         <div class="photo">
           <img src="assets/ert-team-hq.webp"
                alt="KRSS Emergency Response Team during a fire safety and rescue drill"
-               loading="lazy" decoding="async" width="1600" height="772">
+               loading="lazy" decoding="async" width="900" height="434">
         </div>
 
         <div class="info">
@@ -570,7 +577,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
         <div class="photo">
           <img src="assets/profile-monitoring-hq.webp"
                alt="Operator monitoring CCTV screens"
-               loading="lazy" decoding="async" width="1600" height="782">
+               loading="lazy" decoding="async" width="900" height="440">
         </div>
 
         <div class="info">
@@ -589,7 +596,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
         <div class="photo">
           <img src="assets/profile-housekeeping-hq.webp"
                alt="Housekeeping staff at work"
-               loading="lazy" decoding="async" width="1536" height="1024">
+               loading="lazy" decoding="async" width="800" height="533">
         </div>
 
         <div class="info">
@@ -623,7 +630,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
         src="assets/flag-parade-hq.webp"
         alt="KRSS security personnel on parade"
         loading="lazy"
-        decoding="async" width="1448" height="1086">
+        decoding="async" width="900" height="675">
 
       <div class="stamp">
         <b>360°</b>
@@ -711,7 +718,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
       <img src="assets/safety-briefing.webp"
            alt="KRSS security guard training session"
            loading="lazy"
-           decoding="async" width="1600" height="900">
+           decoding="async" width="960" height="540">
     </div>
 
   </div>
@@ -996,7 +1003,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
               src="assets/safety-briefing.webp"
               alt="KRSS security team training"
               loading="lazy"
-              decoding="async" width="1600" height="900">
+              decoding="async" width="960" height="540">
 
             <div class="krss-slide-top">
               <span class="krss-slide-chip">
@@ -1035,7 +1042,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
               src="assets/fire-field.webp"
               alt="KRSS live fire safety drill"
               loading="lazy"
-              decoding="async" width="1600" height="900">
+              decoding="async" width="960" height="540">
 
             <div class="krss-slide-top">
               <span class="krss-slide-chip">
@@ -1074,7 +1081,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
               src="assets/evacuation.webp"
               alt="KRSS emergency evacuation training"
               loading="lazy"
-              decoding="async" width="1600" height="900">
+              decoding="async" width="960" height="540">
 
             <div class="krss-slide-top">
               <span class="krss-slide-chip">
@@ -1114,7 +1121,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
     src="assets/training-line-hq.webp"
     alt="KRSS security personnel during training"
     loading="lazy"
-    decoding="async" width="941" height="1423">
+    decoding="async" width="720" height="1089">
 
   <div class="krss-slide-top">
     <span class="krss-slide-chip">
@@ -1484,7 +1491,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
       </div>
 
       <div>
-        <h4>Explore</h4>
+        <h3>Explore</h3>
 
         <div class="footer-links">
           <a href="index.html">Home</a>
@@ -1496,7 +1503,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
       </div>
 
       <div>
-        <h4>Our Services</h4>
+        <h3>Our Services</h3>
 
         <div class="footer-links">
           <a href="security.html">Security Services</a>
@@ -1519,7 +1526,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
       </div>
 
       <div>
-        <h4>Get in Touch</h4>
+        <h3>Get in Touch</h3>
 
         <div class="footer-links footer-contact">
 
@@ -1588,7 +1595,7 @@ main>section:not(:first-child),.footer{content-visibility:auto;contain-intrinsic
 
 <!-- EXISTING WEBSITE JS -->
 
-<script src="script.min.js?v=krss-fast-1" defer></script>
+<script src="script.min.js?v=krss-fast-2" defer></script>
 
 
 <!-- Logo slider is initialized once in script.js -->

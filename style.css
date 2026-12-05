@@ -156,7 +156,7 @@ button {
 
 .logo small {
   display: block;
-  color: #7a8396;
+  color: #586377;
   letter-spacing: .12em;
   font-weight: 800;
   font-size: 9px;
@@ -297,15 +297,26 @@ button {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .89) 39%, rgba(6, 19, 52, .28) 100%), url('assets/team-building.webp') center 43%/cover;
-  transform: scale(1.07);
-  animation: heropan 14s ease-out both
+  background: var(--deep);
 }
 
-@keyframes heropan {
-  to {
-    transform: scale(1)
-  }
+.hero-bg picture,
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%);
+  pointer-events: none;
 }
 
 .hero-content {
@@ -636,6 +647,7 @@ button {
   line-height: 1.9
 }
 
+.footer h3,
 .footer h4 {
   color: white;
   font: 800 14px Manrope;
@@ -1003,7 +1015,7 @@ button {
 }
 
 .subtle-overline {
-  color: #bf9141;
+  color: #8e6720;
   font-size: 11px;
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -1099,8 +1111,12 @@ button {
     padding: 80px 0 120px
   }
 
-  .hero-bg {
-    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .6)), url('assets/team-building.webp') center/cover
+  .hero-bg img {
+    object-position: center;
+  }
+
+  .hero-bg::after {
+    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66));
   }
 
   .trust-inner {
@@ -1991,7 +2007,7 @@ button {
 }
 
 .gold-text {
-  color: #b88b34
+  color: #946b20
 }
 
 .section-head-row {
@@ -2605,12 +2621,12 @@ button {
 }
 
 .hero-bg {
-  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%), url('assets/hero-bg-fast.webp') center 40%/cover
+  background: var(--deep)
 }
 
 @media(max-width:800px) {
-  .hero-bg {
-    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66)), url('assets/hero-bg-mobile.webp') center/cover
+  .hero-bg::after {
+    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66))
   }
 }
 
@@ -5230,7 +5246,7 @@ figure.client-brand {
 }
 
 .krss-nine-heading h2 span {
-  color: #b98b3d;
+  color: #966d24;
 }
 
 .krss-nine-heading p {
@@ -6081,11 +6097,13 @@ figure.client-brand {
 
 .training-showcase .krss-training-premium .progress-fill {
   display: block;
-  width: 0;
+  width: 100%;
   height: 100%;
   background: #c69b48;
   border-radius: inherit;
-  transition: none;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform .35s ease;
 }
 
 .training-showcase .krss-training-premium .progress-fill.is-playing {
@@ -6094,11 +6112,11 @@ figure.client-brand {
 
 @keyframes krssEditorialProgress {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
 
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
