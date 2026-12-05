@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/training-group-hq.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=krss-opt-20261205">
+  <link rel="stylesheet" href="style.min.css?v=krss-fast-1">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -274,10 +274,14 @@
    aria-label="KRSS Home">
 
   <img
-    src="assets/krss-emblem.webp"
+    src="assets/krss-emblem-116.webp"
     alt="Knight Riders Safety Solutions logo"
     width="58"
-    height="58" decoding="async">
+    height="58"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+  >
 
   <span class="krss-logo-text">
     <strong>KNIGHT RIDERS</strong>
@@ -977,7 +981,7 @@
   </div>
 
   <!-- ORIGINAL WEBSITE SCRIPT -->
-  <script src="script.js?v=krss-opt-20261205" defer></script>
+  <script src="script.min.js?v=krss-fast-1" defer></script>
 
   <!-- ========================================
        GALLERY FILTER WITH VIDEO SUPPORT

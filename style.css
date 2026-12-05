@@ -2605,12 +2605,12 @@ button {
 }
 
 .hero-bg {
-  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%), url('assets/officers-salute-hq.webp') center 40%/cover
+  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%), url('assets/hero-bg-fast.webp') center 40%/cover
 }
 
 @media(max-width:800px) {
   .hero-bg {
-    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66)), url('assets/officers-salute-hq.webp') center/cover
+    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66)), url('assets/hero-bg-mobile.webp') center/cover
   }
 }
 
