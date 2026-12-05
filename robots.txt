@@ -1,0 +1,7 @@
+# Robots.txt for Knight Riders Safety Solutions (KRSS)
+User-agent: *
+Allow: /
+Disallow: /index-backup.html
+Disallow: /style-backup.css
+
+Sitemap: https://krss.co.in/sitemap.xml

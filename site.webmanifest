@@ -1,0 +1,23 @@
+{
+  "name": "Knight Riders Safety Solutions (KRSS)",
+  "short_name": "KRSS",
+  "description": "PSARA-licensed security services, integrated facility management, electronic security systems and fire safety training in Maharashtra, India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1941",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "assets/krss-emblem-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/krss-emblem.png",
+      "sizes": "740x740",
+      "type": "image/png"
+    }
+  ]
+}
