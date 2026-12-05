@@ -5201,10 +5201,42 @@ figure.client-brand {
 }
 
 
-/* KRSS 9 client logos: single-row, full width, automatic scroll */
+/* ==========================================
+   KRSS 9 CLIENT LOGOS: LEFT-TO-RIGHT SLIDER
+   + EXPANDED ALL-CLIENTS RESPONSIVE GRID
+========================================== */
+
 .krss-nine-section {
   overflow: hidden;
   width: 100%;
+  padding: 85px 0 75px;
+  background: #f8fafc;
+}
+
+.krss-nine-heading {
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto 36px;
+}
+
+.krss-nine-heading .eyebrow {
+  justify-content: center;
+}
+
+.krss-nine-heading h2 {
+  color: #0b1941;
+  font-size: clamp(30px, 4vw, 49px);
+  margin-bottom: 16px;
+}
+
+.krss-nine-heading h2 span {
+  color: #b98b3d;
+}
+
+.krss-nine-heading p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #62718a;
 }
 
 .krss-nine-section .krss-static-heading {
@@ -5213,7 +5245,7 @@ figure.client-brand {
 
 .krss-nine-viewport {
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   overflow: hidden;
   position: relative;
   touch-action: pan-y;
@@ -5227,20 +5259,21 @@ figure.client-brand {
 
 .krss-nine-track {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: stretch;
+  flex-flow: row nowrap;
+  align-items: center;
   width: max-content;
   max-width: none;
   gap: 0;
-  animation: krssNineFlow var(--krss-nine-duration, 18s) linear infinite;
+  animation: none;
+  transition: none;
   will-change: transform;
 }
 
 .krss-nine-group {
   display: flex;
   flex: 0 0 auto;
-  flex-wrap: nowrap;
-  align-items: stretch;
+  flex-flow: row nowrap;
+  align-items: center;
   width: max-content;
   gap: 16px;
   padding-right: 16px;
@@ -5249,10 +5282,11 @@ figure.client-brand {
 .krss-nine-logo {
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 180px;
-  width: 180px;
-  height: 108px;
-  min-width: 180px;
+  flex-direction: column;
+  flex: 0 0 185px;
+  width: 185px;
+  min-width: 185px;
+  height: 112px;
   align-items: center;
   justify-content: center;
   padding: 16px;
@@ -5260,44 +5294,145 @@ figure.client-brand {
   background: #fff;
   border: 1px solid #e3e8f1;
   box-shadow: 0 6px 22px rgba(11, 25, 65, .06);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.krss-nine-logo:hover {
+  border-color: #d3a551;
+  box-shadow: 0 12px 28px rgba(11, 25, 65, .12);
 }
 
 .krss-nine-logo img {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 150px;
   height: auto;
   max-height: 68px;
   object-fit: contain;
   filter: none !important;
   opacity: 1 !important;
+  transform: none !important;
+  rotate: none !important;
   pointer-events: none;
   -webkit-user-drag: none;
 }
 
-@keyframes krssNineFlow {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.krss-nine-caption {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #40516b;
+  text-align: center;
+  line-height: 1.35;
 }
 
 .krss-nine-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  padding: 30px 18px 0;
+  gap: 12px;
+  padding: 34px 20px 0;
   width: 100%;
+  margin: 0;
+  border: 0;
 }
 
 .krss-nine-footer .btn {
+  margin: 0;
+}
+
+/* Expanded static grid when "Explore All Clients" is clicked */
+.krss-nine-section.is-expanded {
+  overflow: visible;
+  content-visibility: visible;
+}
+
+.krss-nine-section.is-expanded .krss-nine-viewport {
+  width: min(1160px, calc(100% - 48px));
+  max-width: 1160px;
   margin: 0 auto;
+  overflow: visible;
+}
+
+.krss-nine-section.is-expanded .krss-nine-track {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto;
+}
+
+.krss-nine-section.is-expanded .krss-nine-group {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  padding-right: 0;
+  align-items: stretch;
+}
+
+.krss-nine-section.is-expanded .krss-nine-logo {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 150px;
+  padding: 18px 14px 14px;
+}
+
+.krss-nine-section.is-expanded .krss-nine-logo img {
+  max-width: 150px;
+  height: 68px;
+  max-height: 68px;
+  width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 1100px) {
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .krss-nine-section {
+    padding: 65px 0;
+  }
+
+  .krss-nine-logo {
+    flex-basis: 155px;
+    width: 155px;
+    min-width: 155px;
+    height: 98px;
+    padding: 13px;
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
+  .krss-nine-section {
+    padding: 55px 0;
+  }
+
+  .krss-nine-heading {
+    margin-bottom: 25px;
+  }
+
+  .krss-nine-heading h2 {
+    font-size: 29px;
+  }
+
+  .krss-nine-heading p {
+    font-size: 13px;
+  }
+
   .krss-nine-section .krss-static-heading {
     margin-bottom: 24px;
   }
@@ -5308,93 +5443,62 @@ figure.client-brand {
   }
 
   .krss-nine-logo {
-    flex-basis: 135px;
-    min-width: 135px;
-    width: 135px;
-    height: 86px;
+    flex-basis: 138px;
+    min-width: 138px;
+    width: 138px;
+    height: 88px;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: 11px;
   }
 
   .krss-nine-logo img {
     max-height: 55px;
   }
 
+  .krss-nine-section.is-expanded .krss-nine-viewport {
+    width: calc(100% - 32px);
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-logo {
+    width: 100%;
+    min-width: 0;
+    min-height: 132px;
+    height: auto;
+    padding: 14px 10px 12px;
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-logo img {
+    height: 58px;
+    max-height: 58px;
+  }
+
+  .krss-nine-caption {
+    font-size: 11px;
+  }
+
   .krss-nine-footer {
-    padding-top: 24px;
+    padding-top: 25px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .krss-nine-track {
     animation: none !important;
+    transform: none !important;
     will-change: auto;
+  }
+
+  .krss-nine-viewport {
+    overflow-x: auto;
   }
 
   .krss-nine-group[aria-hidden="true"] {
     display: none;
-  }
-}
-
-
-
-/* KRSS CLIENT SLIDER - AUTOMATIC MOVEMENT FIX */
-
-.krss-nine-section {
-  width: 100%;
-  overflow: hidden;
-}
-
-.krss-nine-viewport {
-  width: 100%;
-  overflow: hidden !important;
-  scrollbar-width: none;
-}
-
-.krss-nine-viewport::-webkit-scrollbar {
-  display: none;
-}
-
-.krss-nine-track {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  width: max-content !important;
-  max-width: none !important;
-  gap: 0 !important;
-  animation: none !important;
-  transition: none !important;
-  will-change: transform;
-}
-
-.krss-nine-group {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  width: max-content !important;
-  flex: 0 0 auto !important;
-  gap: 16px;
-  padding-right: 16px;
-}
-
-.krss-nine-logo {
-  flex-shrink: 0 !important;
-}
-
-.krss-nine-logo img {
-  filter: none !important;
-  opacity: 1 !important;
-}
-
-.krss-nine-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-@media (max-width: 600px) {
-  .krss-nine-group {
-    gap: 10px;
-    padding-right: 10px;
   }
 }
 
