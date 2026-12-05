@@ -711,9 +711,262 @@ if (tiles.length) {
 
 
 /* =====================================================
-   08. STATIC 9-LOGO CLIENT GRID (NO MOVEMENT)
+   08. LEFT-TO-RIGHT 9-LOGO CLIENT SLIDER
+   + STOP & EXPAND ALL CLIENTS ON BUTTON CLICK
+   (All logos remain upright, responsive)
 ===================================================== */
-/* Client logos remain stationary and upright for clarity */
+
+(function initKRSSClientSlider() {
+  const section = document.querySelector(".krss-nine-section");
+  const viewport = document.querySelector(".krss-nine-viewport");
+  const track = document.getElementById("krss-nine-track");
+  const group = document.getElementById("krss-nine-original");
+  const exploreBtn = document.getElementById("krss-explore-clients-btn");
+
+  if (!section || !viewport || !track || !group) {
+    return;
+  }
+
+  const allClients = [
+    { src: "assets/client-logo-01.webp", alt: "Aditya Birla Group" },
+    { src: "assets/client-logo-02.webp", alt: "ESR" },
+    { src: "assets/client-logo-03.webp", alt: "Nippon Express" },
+    { src: "assets/client-logo-04.webp", alt: "Palava" },
+    { src: "assets/client-logo-05.webp", alt: "Larsen & Toubro" },
+    { src: "assets/client-logo-06.webp", alt: "Lodha" },
+    { src: "assets/client-logo-07.webp", alt: "United Breweries Limited" },
+    { src: "assets/client-logo-08.webp", alt: "Runwal" },
+    { src: "assets/client-logo-09.webp", alt: "Sunteck" },
+    { src: "assets/client-logo-10.webp", alt: "Anil Eye Hospital" },
+    { src: "assets/client-logo-11.webp", alt: "Paramount" },
+    { src: "assets/client-logo-12.webp", alt: "Neelkanth Group of Institutions" },
+    { src: "assets/client-logo-13.webp", alt: "Afcons Infrastructure" },
+    { src: "assets/client-logo-14.webp", alt: "Shapoorji Pallonji" },
+    { src: "assets/client-logo-15.webp", alt: "Kanakia Spaces" },
+    { src: "assets/client-logo-16.webp", alt: "Kalpataru" },
+    { src: "assets/client-logo-17.webp", alt: "Mumbai Metro" },
+    { src: "assets/client-logo-18.webp", alt: "BluPine Energy" },
+    { src: "assets/client-logo-19.webp", alt: "Peninsula Land" },
+    { src: "assets/client-logo-20.webp", alt: "Navnidhi Steel" },
+    { src: "assets/client-logo-21.webp", alt: "Thanekar Group" }
+  ];
+
+  const sourceCards = Array.from(group.children)
+    .slice(0, 9)
+    .map(el => el.cloneNode(true));
+
+  if (!sourceCards.length) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let width = 1;
+  let step = 201;
+  let offset = 0;
+  let last = null;
+  let rafId = null;
+  let isStopped = false;
+  let isHovered = false;
+  let pointerDown = false;
+  let startPointer = 0;
+  let startOffset = 0;
+  let resizeTimeout;
+
+  function draw() {
+    track.style.setProperty(
+      "transform",
+      `translate3d(${-offset}px, 0, 0)`,
+      "important"
+    );
+  }
+
+  function buildSlider() {
+    if (isStopped) return;
+
+    track.style.setProperty("animation", "none", "important");
+    track.style.setProperty("transition", "none", "important");
+
+    group.replaceChildren(...sourceCards.map(el => el.cloneNode(true)));
+
+    for (const old of Array.from(track.children)) {
+      if (old !== group) old.remove();
+    }
+
+    let loops = 0;
+    while (
+      group.getBoundingClientRect().width < viewport.clientWidth + 160 &&
+      loops < 20
+    ) {
+      sourceCards.forEach(el => {
+        const copy = el.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        const img = copy.querySelector("img");
+        if (img) img.alt = "";
+        group.append(copy);
+      });
+      loops++;
+    }
+
+    const duplicate = group.cloneNode(true);
+    duplicate.removeAttribute("id");
+    duplicate.setAttribute("aria-hidden", "true");
+    duplicate.querySelectorAll("img").forEach(img => {
+      img.alt = "";
+    });
+    track.appendChild(duplicate);
+
+    width = group.getBoundingClientRect().width || 1;
+    const first = group.children[0];
+    const second = group.children[1];
+    step = first && second ? second.offsetLeft - first.offsetLeft : 201;
+    if (step <= 0) step = 201;
+
+    offset = ((offset % width) + width) % width;
+    draw();
+  }
+
+  function stopAndShowAllClients() {
+    isStopped = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    section.classList.add("is-expanded");
+    track.style.removeProperty("transform");
+    track.style.setProperty("animation", "none", "important");
+
+    for (const old of Array.from(track.children)) {
+      if (old !== group) old.remove();
+    }
+
+    const cards = allClients.map(client => {
+      const card = document.createElement("div");
+      card.className = "krss-nine-logo";
+
+      const img = document.createElement("img");
+      img.src = client.src;
+      img.alt = client.alt;
+      img.width = 150;
+      img.height = 66;
+      img.loading = "eager";
+      img.decoding = "async";
+      img.draggable = false;
+
+      const label = document.createElement("span");
+      label.className = "krss-nine-caption";
+      label.textContent = client.alt;
+
+      card.append(img, label);
+      return card;
+    });
+
+    group.replaceChildren(...cards);
+
+    if (exploreBtn) {
+      exploreBtn.textContent = "Back to Client Slider";
+      exploreBtn.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  function resumeSlider() {
+    isStopped = false;
+    last = null;
+    section.classList.remove("is-expanded");
+    buildSlider();
+
+    if (exploreBtn) {
+      exploreBtn.textContent = "Explore All Clients";
+      exploreBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (rafId === null) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(time) {
+    if (isStopped) {
+      rafId = null;
+      return;
+    }
+
+    if (last === null) last = time;
+    const dt = Math.min((time - last) / 1000, 0.1);
+    last = time;
+
+    if (
+      !pointerDown &&
+      !isHovered &&
+      !document.hidden &&
+      !reducedMotion.matches &&
+      width > 0
+    ) {
+      // Smooth left-to-right movement
+      offset = ((offset - (step * dt / 2)) % width + width) % width;
+      draw();
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  viewport.addEventListener("mouseenter", () => {
+    isHovered = true;
+  });
+
+  viewport.addEventListener("mouseleave", () => {
+    isHovered = false;
+  });
+
+  viewport.addEventListener("pointerdown", e => {
+    if (isStopped) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    pointerDown = true;
+    startPointer = e.clientX;
+    startOffset = offset;
+
+    if (e.pointerType === "mouse") {
+      viewport.setPointerCapture(e.pointerId);
+    }
+  });
+
+  viewport.addEventListener("pointermove", e => {
+    if (isStopped || !pointerDown || width <= 0) return;
+    offset = ((startOffset - (e.clientX - startPointer)) % width + width) % width;
+    draw();
+  });
+
+  function endDragging() {
+    pointerDown = false;
+  }
+
+  viewport.addEventListener("pointerup", endDragging);
+  viewport.addEventListener("pointercancel", endDragging);
+  viewport.addEventListener("lostpointercapture", endDragging);
+
+  exploreBtn?.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (isStopped) {
+      resumeSlider();
+    } else {
+      stopAndShowAllClients();
+    }
+  });
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (isStopped) return;
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(buildSlider, 160);
+    },
+    { passive: true }
+  );
+
+  buildSlider();
+  rafId = requestAnimationFrame(tick);
+})();
 
 
 /* =====================================================

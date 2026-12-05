@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/officers-salute-hq.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=krss-opt-20261205">
+<link rel="stylesheet" href="style.css?v=krss-slider-ltr-1">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -258,14 +258,15 @@
 
 <style>
 /* ============================================
-   KRSS HOME - 9 LOGO STATIC CLIENT GRID
-   Stationary, centered, upright logos
+   KRSS HOME - LEFT-TO-RIGHT CLIENT SLIDER
+   + EXPANDABLE RESPONSIVE GRID ON CLICK
 ============================================ */
 
 .krss-nine-section {
   width: 100%;
   padding: 85px 0 75px;
   background: #f8fafc;
+  overflow: hidden;
 }
 
 .krss-nine-heading {
@@ -296,31 +297,48 @@
 
 .krss-nine-viewport {
   position: relative;
-  width: min(1120px, calc(100% - 48px));
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-y;
+}
+
+.krss-nine-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .krss-nine-track {
-  width: 100%;
-  animation: none !important;
-  transform: none !important;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  width: max-content;
+  max-width: none;
+  gap: 0;
+  will-change: transform;
 }
 
 .krss-nine-group {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
-  padding: 0;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  flex: 0 0 auto;
+  width: max-content;
+  gap: 16px;
+  padding-right: 16px;
 }
 
 .krss-nine-logo {
-  width: 100%;
+  flex: 0 0 185px;
+  width: 185px;
+  min-width: 185px;
   height: 112px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 18px;
+  padding: 16px;
   background: #fff;
   border: 1px solid #e3e8f1;
   border-radius: 14px;
@@ -336,7 +354,7 @@
 .krss-nine-logo img {
   display: block;
   width: 100%;
-  max-width: 160px;
+  max-width: 150px;
   max-height: 68px;
   height: auto;
   object-fit: contain;
@@ -344,20 +362,76 @@
   opacity: 1 !important;
   transform: none !important;
   rotate: none !important;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.krss-nine-caption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #40516b;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Stopped / Expanded All-Clients Responsive Grid */
+.krss-nine-section.is-expanded .krss-nine-viewport {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.krss-nine-section.is-expanded .krss-nine-track {
+  display: block;
+  width: 100%;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.krss-nine-section.is-expanded .krss-nine-group {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  gap: 16px;
+  padding-right: 0;
+  align-items: stretch;
+}
+
+.krss-nine-section.is-expanded .krss-nine-logo {
+  flex: initial;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 142px;
+  padding: 18px 14px 14px;
+}
+
+.krss-nine-section.is-expanded .krss-nine-logo img {
+  max-height: 64px;
 }
 
 .krss-nine-footer {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  gap: 12px;
   padding: 34px 20px 0;
   margin: 0;
   border: 0;
 }
 
 .krss-nine-footer .btn {
-  margin: 0 auto;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -366,18 +440,21 @@
   }
 
   .krss-nine-logo {
+    flex-basis: 155px;
+    width: 155px;
+    min-width: 155px;
     height: 98px;
-    padding: 14px;
+    padding: 13px;
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
   .krss-nine-section {
     padding: 55px 0;
-  }
-
-  .krss-nine-viewport {
-    width: calc(100% - 32px);
   }
 
   .krss-nine-heading {
@@ -393,18 +470,15 @@
   }
 
   .krss-nine-group {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .krss-nine-logo:last-child {
-    grid-column: 1 / -1;
-    max-width: 52%;
-    margin: 0 auto;
+    gap: 10px;
+    padding-right: 10px;
   }
 
   .krss-nine-logo {
-    height: 86px;
+    flex: 0 0 138px;
+    width: 138px;
+    min-width: 138px;
+    height: 88px;
     padding: 10px;
     border-radius: 11px;
   }
@@ -413,8 +487,38 @@
     max-height: 55px;
   }
 
+  .krss-nine-section.is-expanded .krss-nine-viewport {
+    width: calc(100% - 32px);
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .krss-nine-section.is-expanded .krss-nine-logo {
+    min-height: 124px;
+    padding: 14px 10px 12px;
+  }
+
   .krss-nine-footer {
     padding-top: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .krss-nine-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .krss-nine-viewport {
+    overflow-x: auto;
+  }
+
+  .krss-nine-group[aria-hidden="true"] {
+    display: none;
   }
 }
 </style>
@@ -1450,8 +1554,14 @@
 
   <div class="krss-nine-footer">
 
-    <a class="btn btn-navy" href="about.html#clients">
-      Explore All Clients 
+    <a
+      class="btn btn-navy"
+      id="krss-explore-clients-btn"
+      href="about.html#clients"
+      aria-expanded="false"
+      aria-controls="krss-nine-track"
+    >
+      Explore All Clients
     </a>
 
   </div>
@@ -1677,7 +1787,7 @@
 
 <!-- EXISTING WEBSITE JS -->
 
-<script src="script.js?v=krss-opt-20261205" defer></script>
+<script src="script.js?v=krss-slider-ltr-1" defer></script>
 
 
 <!-- Logo slider is initialized once in script.js -->
