@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Fonts loaded asynchronously from HTML head for instant first paint */
 
 :root {
   --navy: #0b1941;
@@ -949,25 +949,53 @@ button {
   transform: none
 }
 
-.float-contact {
+.krss-float-actions {
   position: fixed;
-  right: 22px;
-  bottom: 25px;
+  right: 20px;
+  bottom: 22px;
   z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.float-contact {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 1;
   background: #117c4b;
   color: white;
   border-radius: 50%;
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  box-shadow: 0 14px 28px #07132f36;
-  font-size: 23px;
-  transition: transform .2s
+  box-shadow: 0 12px 26px rgba(7, 19, 47, .24);
+  font-size: 22px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.float-contact svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.float-contact.float-whatsapp {
+  background: #169c5e;
+}
+
+.float-contact.float-phone {
+  background: #0b1941;
+  border: 2px solid #d6ac54;
+  color: #f1d58c;
 }
 
 .float-contact:hover {
-  transform: scale(1.08)
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 16px 30px rgba(7, 19, 47, .3);
 }
 
 .mobile-nav {
@@ -2577,12 +2605,12 @@ button {
 }
 
 .hero-bg {
-  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%), url('assets/officers-salute.png') center 40%/cover
+  background: linear-gradient(90deg, rgba(4, 15, 41, .97) 0%, rgba(6, 19, 52, .88) 42%, rgba(6, 19, 52, .35) 100%), url('assets/officers-salute-hq.webp') center 40%/cover
 }
 
 @media(max-width:800px) {
   .hero-bg {
-    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66)), url('assets/officers-salute.png') center/cover
+    background: linear-gradient(90deg, rgba(4, 15, 41, .94), rgba(4, 15, 41, .66)), url('assets/officers-salute-hq.webp') center/cover
   }
 }
 
@@ -4933,62 +4961,12 @@ figure.client-brand {
 }
 
 
-/* Specific client logos - premium rotated look */
-.logo-aditya-birla img {
-  transform: rotate(-8deg);
-}
-
-.logo-lt img {
-  transform: rotate(6deg);
-}
-
-.logo-lodha img {
-  transform: rotate(-10deg);
-}
-
+/* Client logos remain straight and stationary */
 .logo-aditya-birla img,
 .logo-lt img,
 .logo-lodha img {
-  transition: transform 0.35s ease;
-  transform-origin: center center;
-}
-
-/* Optional: hover par halka straight/settle effect */
-.logo-aditya-birla:hover img,
-.logo-lt:hover img,
-.logo-lodha:hover img {
-  transform: rotate(0deg) scale(1.02);
-}
-
-.logo-aditya-birla img {
-  transform: rotate(80deg);
-}
-
-.logo-lt img {
-  transform: rotate(-80deg);
-}
-
-.logo-lodha img {
-  transform: rotate(80deg);
-}
-
-.logo-aditya-birla img,
-.logo-lt img,
-.logo-lodha img {
-  transition: transform 0.35s ease;
-  transform-origin: center center;
-}
-
-.logo-aditya-birla img {
-  transform: rotate(-8deg);
-}
-
-.logo-lt img {
-  transform: rotate(7deg);
-}
-
-.logo-lodha img {
-  transform: rotate(-9deg);
+  transform: none !important;
+  rotate: none !important;
 }
 
 
@@ -7342,4 +7320,27 @@ address.krss-address {
     padding: 0 18px 18px;
     font-size: 14px;
   }
+
+  .krss-float-actions {
+    right: 14px;
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .float-contact {
+    width: 48px;
+    height: 48px;
+  }
+
+  .float-contact svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Progressive below-the-fold rendering for faster initial load */
+main > section:not(:first-child),
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }

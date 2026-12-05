@@ -711,262 +711,9 @@ if (tiles.length) {
 
 
 /* =====================================================
-   08. VERIFIED 9-LOGO AUTO SLIDER
-   ONE ROW / FULL WIDTH / NO SCROLLBAR
-   AUTOMATIC MOVEMENT / 2 SECONDS PER CARD
+   08. STATIC 9-LOGO CLIENT GRID (NO MOVEMENT)
 ===================================================== */
-
-(function initKRSSNineSlider() {
-  const viewport = document.querySelector(
-    ".krss-nine-viewport"
-  );
-
-  const track = document.getElementById(
-    "krss-nine-track"
-  );
-
-  const group = document.getElementById(
-    "krss-nine-original"
-  );
-
-  if (
-    !viewport ||
-    !track ||
-    !group ||
-    track.dataset.krssRunning === "1"
-  ) {
-    return;
-  }
-
-  // Prevent duplicate initialization
-  track.dataset.krssRunning = "1";
-
-  // Keep original 9 logo cards
-  const sourceCards = Array.from(group.children)
-    .slice(0, 9)
-    .map(el => el.cloneNode(true));
-
-  if (!sourceCards.length) return;
-
-  let width = 1;
-  let step = 196;
-  let offset = 0;
-  let last = null;
-
-  let pointerDown = false;
-  let startPointer = 0;
-  let startOffset = 0;
-  let resizeTimeout;
-
-  function build() {
-    // Disable CSS-based animation
-    track.style.setProperty(
-      "animation",
-      "none",
-      "important"
-    );
-
-    track.style.setProperty(
-      "transition",
-      "none",
-      "important"
-    );
-
-    // Restore the 9 original logos
-    group.replaceChildren(
-      ...sourceCards.map(el => el.cloneNode(true))
-    );
-
-    // Remove previously generated groups
-    for (const old of Array.from(track.children)) {
-      if (old !== group) {
-        old.remove();
-      }
-    }
-
-    // Make sure one cycle fills the viewport
-    let loops = 0;
-
-    while (
-      group.getBoundingClientRect().width <
-        viewport.clientWidth + 120 &&
-      loops < 20
-    ) {
-      sourceCards.forEach(el => {
-        const copy = el.cloneNode(true);
-
-        copy.setAttribute(
-          "aria-hidden",
-          "true"
-        );
-
-        const img = copy.querySelector("img");
-
-        if (img) {
-          img.alt = "";
-        }
-
-        group.append(copy);
-      });
-
-      loops++;
-    }
-
-    // Duplicate group for seamless looping
-    const duplicate = group.cloneNode(true);
-
-    duplicate.removeAttribute("id");
-
-    duplicate.setAttribute(
-      "aria-hidden",
-      "true"
-    );
-
-    duplicate.querySelectorAll("img").forEach(img => {
-      img.alt = "";
-    });
-
-    track.appendChild(duplicate);
-
-    // Calculate actual cycle width
-    width = group.getBoundingClientRect().width;
-
-    const first = group.children[0];
-    const second = group.children[1];
-
-    step = first && second
-      ? second.offsetLeft - first.offsetLeft
-      : 196;
-
-    if (step <= 0) {
-      step = 196;
-    }
-
-    offset = (
-      (offset % width) + width
-    ) % width;
-
-    draw();
-  }
-
-  function draw() {
-    track.style.setProperty(
-      "transform",
-      `translate3d(${-offset}px,0,0)`,
-      "important"
-    );
-  }
-
-  function tick(time) {
-    if (last === null) {
-      last = time;
-    }
-
-    const dt = Math.min(
-      (time - last) / 1000,
-      0.1
-    );
-
-    last = time;
-
-    if (
-      !pointerDown &&
-      !document.hidden &&
-      width > 0
-    ) {
-      // Automatically move right to left
-      // One logo distance approximately 2 sec
-      offset = (
-        offset + (step * dt / 2)
-      ) % width;
-
-      draw();
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  // Manual mouse/touch dragging
-  viewport.addEventListener(
-    "pointerdown",
-    e => {
-      if (
-        e.pointerType === "mouse" &&
-        e.button !== 0
-      ) {
-        return;
-      }
-
-      pointerDown = true;
-      startPointer = e.clientX;
-      startOffset = offset;
-
-      if (e.pointerType === "mouse") {
-        viewport.setPointerCapture(e.pointerId);
-      }
-    }
-  );
-
-  viewport.addEventListener(
-    "pointermove",
-    e => {
-      if (
-        !pointerDown ||
-        width <= 0
-      ) {
-        return;
-      }
-
-      offset = (
-        (
-          startOffset -
-          (e.clientX - startPointer)
-        ) % width + width
-      ) % width;
-
-      draw();
-    }
-  );
-
-  function endDragging() {
-    pointerDown = false;
-  }
-
-  viewport.addEventListener(
-    "pointerup",
-    endDragging
-  );
-
-  viewport.addEventListener(
-    "pointercancel",
-    endDragging
-  );
-
-  viewport.addEventListener(
-    "lostpointercapture",
-    endDragging
-  );
-
-  // Initialize
-  build();
-
-  // Recalculate layout on resize
-  window.addEventListener(
-    "resize",
-    () => {
-      clearTimeout(resizeTimeout);
-
-      resizeTimeout = setTimeout(
-        build,
-        160
-      );
-    },
-    { passive: true }
-  );
-
-  // Start animation
-  requestAnimationFrame(tick);
-})();
+/* Client logos remain stationary and upright for clarity */
 
 
 /* =====================================================
@@ -1032,7 +779,6 @@ if (yearElement) {
   if (
     !section ||
     !video ||
-    !toggle ||
     !modal ||
     !fullVideo
   ) {
@@ -1052,12 +798,30 @@ if (yearElement) {
   let isVisible = false;
   let manuallyPaused = false;
   let returnFocus = null;
+  let videoLoaded = false;
+
+  function ensureVideoSource() {
+    if (videoLoaded) return;
+    videoLoaded = true;
+    const src = video.dataset.src;
+    const sourceEl = video.querySelector("source[data-src]");
+    if (sourceEl && sourceEl.dataset.src) {
+      sourceEl.src = sourceEl.dataset.src;
+      sourceEl.removeAttribute("data-src");
+      video.load();
+    } else if (src) {
+      video.src = src;
+      video.removeAttribute("data-src");
+      video.load();
+    }
+  }
 
   video.muted = true;
   video.playsInline = true;
   video.loop = true;
 
   function updateButton() {
+    if (!toggle) return;
     const playing = !video.paused;
 
     toggle.classList.toggle("is-playing", playing);
@@ -1088,6 +852,8 @@ if (yearElement) {
       return;
     }
 
+    ensureVideoSource();
+
     try {
       video.muted = true;
       await video.play();
@@ -1105,12 +871,13 @@ if (yearElement) {
   }
 
   // Pause / play the embedded video
-  toggle.addEventListener("click", async () => {
+  toggle?.addEventListener("click", async () => {
     if (!video.paused) {
       manuallyPaused = true;
       stopBackground();
     } else {
       manuallyPaused = false;
+      ensureVideoSource();
 
       try {
         video.muted = true;
@@ -1131,6 +898,13 @@ if (yearElement) {
     returnFocus = document.activeElement;
 
     stopBackground();
+
+    const fullSource = fullVideo.querySelector("source[data-src]");
+    if (fullSource && fullSource.dataset.src) {
+      fullSource.src = fullSource.dataset.src;
+      fullSource.removeAttribute("data-src");
+      fullVideo.load();
+    }
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
@@ -1213,6 +987,20 @@ if (yearElement) {
     }
   });
 
+  // Preload video source when approaching section
+  if ("IntersectionObserver" in window) {
+    const preloadObserver = new IntersectionObserver(
+      entries => {
+        if (entries[0].isIntersecting) {
+          ensureVideoSource();
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    preloadObserver.observe(section);
+  }
+
   // Autoplay only when section is visible
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -1262,236 +1050,41 @@ if (yearElement) {
 })();
 
 
-/* ==========================================
-   KRSS - AUTOMATIC CLIENT LOGO ROTATION
-========================================== */
+/* =====================================================
+   BACKGROUND IDLE ASSET PRELOADER
+   Loads first-screen content immediately; gently
+   warms remaining lazy images in the background
+   once initial load finishes.
+===================================================== */
 
-function initClientLogoRotation() {
-    const marquee = document.querySelector(".krss-logo-marquee");
-
-    if (!marquee || marquee.dataset.initialized) return;
-
-    marquee.dataset.initialized = "true";
-
-    const rows = marquee.querySelectorAll(".krss-logo-row");
-
-    rows.forEach((row, index) => {
-        const track = row.querySelector(".krss-logo-track");
-        const group = track?.querySelector(".krss-logo-group");
-
-        if (!track || !group) return;
-
-        // Disable old CSS animations
-        track.style.setProperty("animation", "none", "important");
-
-        // Remove old duplicate groups
-        Array.from(track.children).forEach(child => {
-            if (child !== group) child.remove();
-        });
-
-        // Automatically duplicate logos for infinite scrolling
-        const clone = group.cloneNode(true);
-
-        clone.setAttribute("aria-hidden", "true");
-        clone.setAttribute("inert", "");
-
-        track.appendChild(clone);
-
-        let position = 0;
-        let lastTime = 0;
-        let groupWidth = group.getBoundingClientRect().width;
-
-        // Second row moves in opposite direction
-        const direction = index % 2 === 0 ? -1 : 1;
-
-        // Adjust speed for mobile and desktop
-        function getSpeed() {
-            return window.innerWidth <= 650 ? 40 : 55;
-        }
-
-        function updateWidth() {
-            groupWidth = group.getBoundingClientRect().width;
-        }
-
-        const observer = new ResizeObserver(updateWidth);
-        observer.observe(group);
-
-        function animate(time) {
-            if (!lastTime) lastTime = time;
-
-            const delta = Math.min((time - lastTime) / 1000, 0.05);
-            lastTime = time;
-
-            const reducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
-
-            if (!reducedMotion &&
-                !marquee.classList.contains("is-paused") &&
-                groupWidth > 0) {
-
-                position += direction * getSpeed() * delta;
-
-                // Seamless infinite loop
-                position = ((position % groupWidth)
-                    + groupWidth) % groupWidth;
-
-                track.style.setProperty(
-                    "transform",
-                    `translate3d(${position - groupWidth}px, 0, 0)`,
-                    "important"
-                );
-
-            } else if (reducedMotion) {
-                track.style.setProperty(
-                    "transform", "none", "important"
-                );
-            }
-
-            requestAnimationFrame(animate);
-        }
-
-        requestAnimationFrame(animate);
-    });
-}
-
-/* Automatically start when website loads */
-
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded",
-        initClientLogoRotation
+window.addEventListener("load", () => {
+  const warmBackgroundAssets = () => {
+    const lazyImages = Array.from(
+      document.querySelectorAll('img[loading="lazy"]')
     );
-} else {
-    initClientLogoRotation();
-}
 
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".krss-static-card, .client-brand, .krss-logo-card");
+    let idx = 0;
+    const loadNext = () => {
+      if (idx >= lazyImages.length) return;
+      const img = lazyImages[idx++];
+      if (!img.complete) {
+        img.loading = "eager";
+      }
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(loadNext, { timeout: 600 });
+      } else {
+        setTimeout(loadNext, 60);
+      }
+    };
 
-  cards.forEach((card) => {
-    const img = card.querySelector("img");
-    if (!img) return;
+    loadNext();
+  };
 
-    const altText = (img.alt || "").toLowerCase();
-    const srcText = (img.src || "").toLowerCase();
-    const text = `${altText} ${srcText}`;
-
-    if (text.includes("aditya") || text.includes("birla")) {
-      card.classList.add("logo-aditya-birla");
-    }
-
-    if (text.includes("larsen") || text.includes("toubro") || text.includes("l&t")) {
-      card.classList.add("logo-lt");
-    }
-
-    if (text.includes("lodha")) {
-      card.classList.add("logo-lodha");
-    }
-  });
-});
-
-/* KRSS - Automatic Individual Logo Rotation */
-
-(function () {
-
-    function rotateClientLogos() {
-
-        const logos = document.querySelectorAll("img");
-
-        logos.forEach((img) => {
-
-            const name = (
-                img.alt + " " +
-                img.src + " " +
-                (img.parentElement?.textContent || "")
-            ).toLowerCase();
-
-            let direction = 1;
-            let delay = 0;
-
-            if (/aditya|birla/.test(name)) {
-                direction = 1;
-                delay = 0;
-            } 
-            else if (/larsen|toubro|l&t/.test(name)) {
-                direction = -1;
-                delay = 1000;
-            } 
-            else if (/lodha/.test(name)) {
-                direction = 1;
-                delay = 2000;
-            } 
-            else {
-                return;
-            }
-
-            if (img.dataset.rotationActive) return;
-
-            img.dataset.rotationActive = "true";
-
-            img.style.setProperty(
-                "animation", "none", "important"
-            );
-
-            img.style.setProperty(
-                "transition", "none", "important"
-            );
-
-            img.style.setProperty(
-                "transform-origin", "center", "important"
-            );
-
-            let start = performance.now() + delay;
-
-            function animate(time) {
-
-                if (time >= start) {
-
-                    const progress =
-                        ((time - start) % 5000) / 5000;
-
-                    const angle =
-                        Math.sin(progress * Math.PI)
-                        * 80 * direction;
-
-                    img.style.setProperty(
-                        "transform",
-                        `rotate(${angle}deg)`,
-                        "important"
-                    );
-                }
-
-                requestAnimationFrame(animate);
-            }
-
-            if (!window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches) {
-                requestAnimationFrame(animate);
-            }
-        });
-    }
-
-    function init() {
-        rotateClientLogos();
-
-        const observer = new MutationObserver(
-            rotateClientLogos
-        );
-
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true
-        });
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-    } else {
-        init();
-    }
-
-})();
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(warmBackgroundAssets, { timeout: 1500 });
+  } else {
+    setTimeout(warmBackgroundAssets, 400);
+  }
+}, { once: true });
 
 
