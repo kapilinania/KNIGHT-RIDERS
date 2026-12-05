@@ -5,100 +5,104 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 >
   <url>
-    <loc>https://krss.co.in/</loc>
+    <loc>http://krssgroupindia.com/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/krss-og-banner.jpg</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/krss-og-banner.jpg</image:loc>
       <image:title>Knight Riders Safety Solutions — Security, Facility Management &amp; Fire Safety</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://krss.co.in/assets/officers-salute.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/krss-logo-square.png</image:loc>
+      <image:title>Knight Riders Safety Solutions (KRSS) Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://krssgroupindia.com/assets/officers-salute.png</image:loc>
       <image:title>KRSS officers saluting at a flag-hoisting ceremony</image:title>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://krss.co.in/assets/officers-salute.png</video:thumbnail_loc>
+      <video:thumbnail_loc>http://krssgroupindia.com/assets/officers-salute.png</video:thumbnail_loc>
       <video:title>KRSS Security in Action</video:title>
       <video:description>On-site security operations, professional guard teams and environments protected by Knight Riders Safety Solutions.</video:description>
-      <video:content_loc>https://krss.co.in/assets/video.mp4</video:content_loc>
+      <video:content_loc>http://krssgroupindia.com/assets/video.mp4</video:content_loc>
     </video:video>
   </url>
 
   <url>
-    <loc>https://krss.co.in/about.html</loc>
+    <loc>http://krssgroupindia.com/about.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/officers-salute.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/officers-salute.png</image:loc>
       <image:title>KRSS officers and leadership team</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://krss.co.in/security.html</loc>
+    <loc>http://krssgroupindia.com/security.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/security-team.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/security-team.png</image:loc>
       <image:title>KRSS PSARA-licensed uniformed security personnel</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://krss.co.in/assets/profile-monitoring.webp</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/profile-monitoring.webp</image:loc>
       <image:title>KRSS CCTV and electronic security monitoring operations</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://krss.co.in/facility.html</loc>
+    <loc>http://krssgroupindia.com/facility.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/profile-housekeeping.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/profile-housekeeping.png</image:loc>
       <image:title>KRSS housekeeping and facility management team</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://krss.co.in/assets/profile-hvac.webp</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/profile-hvac.webp</image:loc>
       <image:title>KRSS HVAC and building technical support staff</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://krss.co.in/fire-safety.html</loc>
+    <loc>http://krssgroupindia.com/fire-safety.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/fire-training.webp</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/fire-training.webp</image:loc>
       <image:title>KRSS fire safety practical training</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://krss.co.in/assets/ert-team.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/ert-team.png</image:loc>
       <image:title>KRSS Emergency Response Team during a fire and rescue drill</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://krss.co.in/gallery.html</loc>
+    <loc>http://krssgroupindia.com/gallery.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/training-group.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/training-group.png</image:loc>
       <image:title>KRSS personnel training and field operations gallery</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>https://krss.co.in/contact.html</loc>
+    <loc>http://krssgroupindia.com/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://krss.co.in/assets/contact.png</image:loc>
+      <image:loc>http://krssgroupindia.com/assets/contact.png</image:loc>
       <image:title>Contact Knight Riders Safety Solutions in Thane, Maharashtra</image:title>
     </image:image>
   </url>

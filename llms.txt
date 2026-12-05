@@ -4,6 +4,7 @@
 
 ## Overview
 - **Legal / Brand Name:** Knight Riders Safety Solutions (KRSS)
+- **Website:** http://krssgroupindia.com/
 - **Headquarters:** Niharika, Thane (West), Maharashtra, India
 - **Service Footprint:** Thane, Mumbai Metropolitan Region, Maharashtra, and metro / tier-2 / tier-3 cities across India (approved by multi-state governments)
 - **Credentials:** PSARA Licensed, MSME Registered, leadership drawn from retired police (IPS) and para-military (NCB, CISF) officers
@@ -11,10 +12,10 @@
 - **Contact Numbers:** +91 90042 60085 (Siddharth Bhatia, CEO / WhatsApp), +91 97691 32915 (Prem Shankar Dorai, COO), +91 88793 66804
 
 ## Core Services
-- [Home](https://krss.co.in/): Overview of KRSS protection capabilities, 72-hour OJT training, 24x7 vigilance, field operations video, and client portfolio.
-- [About Us](https://krss.co.in/about.html): Motto, vision, statutory credentials, leadership team (Vijay Bhatia, B. N. Raut IPS Retd., Siddharth Bhatia, Ronald J David), and 21 enterprise clients across infrastructure, real estate, logistics, manufacturing, energy, healthcare, and education.
-- [Security Services](https://krss.co.in/security.html): Manned guarding, gate operations & access control, 72-hour OJT & daily combat drills, periodic security audits, mobile night patrolling, electronic systems (CCTV, baggage scanners, DFMD, HHMD) with trained operators, and Emergency Response Team.
-- [Facility Management](https://krss.co.in/facility.html): Janitorial & housekeeping teams, electricians, plumbers, HVAC technicians, plant operators (DG sets, lifts, STP, WTP), gardeners, and scheduled pest control.
-- [Fire Safety & Emergency Response](https://krss.co.in/fire-safety.html): Classroom and live fire safety training (chemistry & classes of fire, fire protection systems, industrial fire risks, extinguisher selection, hydrant & hose-reel operation) and 24/7 Emergency Response Team (evacuation, first aid, rescue, fire fighting, bomb-threat response, liaison with authorities).
-- [Operations Gallery](https://krss.co.in/gallery.html): Photographs and video of guard training, fire drills, emergency response, and facility management teams.
-- [Contact Us](https://krss.co.in/contact.html): Direct phone, email, WhatsApp, and online service enquiry form.
+- [Home](http://krssgroupindia.com/): Overview of KRSS protection capabilities, 72-hour OJT training, 24x7 vigilance, field operations video, FAQs, and client portfolio.
+- [About Us](http://krssgroupindia.com/about.html): Motto, vision, statutory credentials, leadership team (Vijay Bhatia, B. N. Raut IPS Retd., Siddharth Bhatia, Ronald J David), and 21 enterprise clients across infrastructure, real estate, logistics, manufacturing, energy, healthcare, and education.
+- [Security Services](http://krssgroupindia.com/security.html): Manned guarding, gate operations & access control, 72-hour OJT & daily combat drills, periodic security audits, mobile night patrolling, electronic systems (CCTV, baggage scanners, DFMD, HHMD) with trained operators, and Emergency Response Team.
+- [Facility Management](http://krssgroupindia.com/facility.html): Janitorial & housekeeping teams, electricians, plumbers, HVAC technicians, plant operators (DG sets, lifts, STP, WTP), gardeners, and scheduled pest control.
+- [Fire Safety & Emergency Response](http://krssgroupindia.com/fire-safety.html): Classroom and live fire safety training (chemistry & classes of fire, fire protection systems, industrial fire risks, extinguisher selection, hydrant & hose-reel operation) and 24/7 Emergency Response Team (evacuation, first aid, rescue, fire fighting, bomb-threat response, liaison with authorities).
+- [Operations Gallery](http://krssgroupindia.com/gallery.html): Photographs and video of guard training, fire drills, emergency response, and facility management teams.
+- [Contact Us](http://krssgroupindia.com/contact.html): Direct phone, email, WhatsApp, and online service enquiry form.

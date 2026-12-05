@@ -15,9 +15,10 @@
       "type": "image/png"
     },
     {
-      "src": "assets/krss-emblem.png",
-      "sizes": "740x740",
-      "type": "image/png"
+      "src": "assets/krss-logo-square.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

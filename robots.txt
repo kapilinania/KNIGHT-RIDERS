@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 Disallow: /index-backup.html
 Disallow: /style-backup.css
+Disallow: /404.html
 
-Sitemap: https://krss.co.in/sitemap.xml
+Sitemap: http://krssgroupindia.com/sitemap.xml

@@ -1,0 +1,4 @@
+Contact: mailto:sales@krss.co.in
+Contact: tel:+91-90042-60085
+Preferred-Languages: en, hi, mr
+Canonical: http://krssgroupindia.com/.well-known/security.txt
