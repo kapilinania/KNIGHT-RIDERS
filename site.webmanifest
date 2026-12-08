@@ -10,12 +10,12 @@
   "lang": "en-IN",
   "icons": [
     {
-      "src": "assets/krss-emblem-180.png",
+      "src": "/assets/krss-emblem-180.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "assets/krss-logo-square.png",
+      "src": "/assets/krss-logo-square.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

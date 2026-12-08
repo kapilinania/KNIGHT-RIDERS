@@ -5,210 +5,210 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 >
   <url>
-    <loc>http://krssgroupindia.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/krss-og-banner.jpg</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/krss-og-banner.jpg</image:loc>
       <image:title>Knight Riders Safety Solutions — Security, Facility Management &amp; Fire Safety</image:title>
     </image:image>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/krss-logo-square.png</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/krss-logo-square.png</image:loc>
       <image:title>Knight Riders Safety Solutions (KRSS) Official Logo</image:title>
     </image:image>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/officers-salute-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/officers-salute-hq.webp</image:loc>
       <image:title>KRSS officers saluting at a flag-hoisting ceremony</image:title>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>http://krssgroupindia.com/assets/officers-salute-hq.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://krssgroupindia.com/assets/officers-salute-hq.webp</video:thumbnail_loc>
       <video:title>KRSS Security in Action</video:title>
       <video:description>On-site security operations, professional guard teams and environments protected by Knight Riders Safety Solutions.</video:description>
-      <video:content_loc>http://krssgroupindia.com/assets/video.mp4</video:content_loc>
+      <video:content_loc>https://krssgroupindia.com/assets/video.mp4</video:content_loc>
     </video:video>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/about.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/about/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/officers-salute-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/officers-salute-hq.webp</image:loc>
       <image:title>KRSS officers and leadership team</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/security.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/security-team-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/security-team-hq.webp</image:loc>
       <image:title>KRSS PSARA-licensed uniformed security personnel</image:title>
     </image:image>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/profile-monitoring-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/profile-monitoring-hq.webp</image:loc>
       <image:title>KRSS CCTV and electronic security monitoring operations</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/facility.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/facility/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/profile-housekeeping-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/profile-housekeeping-hq.webp</image:loc>
       <image:title>KRSS housekeeping and facility management team</image:title>
     </image:image>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/profile-hvac.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/profile-hvac.webp</image:loc>
       <image:title>KRSS HVAC and building technical support staff</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/fire-safety.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/fire-safety/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/profile-fire-training.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/profile-fire-training.webp</image:loc>
       <image:title>KRSS fire safety practical training</image:title>
     </image:image>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/ert-team-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/ert-team-hq.webp</image:loc>
       <image:title>KRSS Emergency Response Team during a fire and rescue drill</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/gallery.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/gallery/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/training-group-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/training-group-hq.webp</image:loc>
       <image:title>KRSS personnel training and field operations gallery</image:title>
     </image:image>
   </url>
 
   <url>
-    <loc>http://krssgroupindia.com/contact.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/contact/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>http://krssgroupindia.com/assets/contact-hq.webp</image:loc>
+      <image:loc>https://krssgroupindia.com/assets/contact-hq.webp</image:loc>
       <image:title>Contact Knight Riders Safety Solutions in Thane, Maharashtra</image:title>
     </image:image>
   </url>
 
   <!-- Specialized Service Verticals -->
   <url>
-    <loc>http://krssgroupindia.com/residential-society-security.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/residential-society-security/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-for-corporate-offices.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-for-corporate-offices/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/industrial-warehouse-security.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/industrial-warehouse-security/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-for-builders.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-for-builders/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/integrated-facility-management.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/integrated-facility-management/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/housekeeping-services.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/housekeeping-services/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/facade-cleaning.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/facade-cleaning/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/solar-plant-security.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/solar-plant-security/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <!-- Regional & Location Hubs -->
   <url>
-    <loc>http://krssgroupindia.com/security-services-thane.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-thane/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-mumbai.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-mumbai/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-ghatkopar.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-ghatkopar/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-mulund.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-mulund/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-chembur.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-chembur/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-navi-mumbai.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-navi-mumbai/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-kalyan-dombivli.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-kalyan-dombivli/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/security-services-raigad.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/security-services-raigad/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>http://krssgroupindia.com/areas-we-serve.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://krssgroupindia.com/areas-we-serve/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>

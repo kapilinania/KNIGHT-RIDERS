@@ -729,27 +729,27 @@ if (tiles.length) {
   }
 
   const allClients = [
-    { src: "assets/client-logo-01.webp", alt: "Aditya Birla Group" },
-    { src: "assets/client-logo-02.webp", alt: "ESR" },
-    { src: "assets/client-logo-03.webp", alt: "Nippon Express" },
-    { src: "assets/client-logo-04.webp", alt: "Palava" },
-    { src: "assets/client-logo-05.webp", alt: "Larsen & Toubro" },
-    { src: "assets/client-logo-06.webp", alt: "Lodha" },
-    { src: "assets/client-logo-07.webp", alt: "United Breweries Limited" },
-    { src: "assets/client-logo-08.webp", alt: "Runwal" },
-    { src: "assets/client-logo-09.webp", alt: "Sunteck" },
-    { src: "assets/client-logo-10.webp", alt: "Anil Eye Hospital" },
-    { src: "assets/client-logo-11.webp", alt: "Paramount" },
-    { src: "assets/client-logo-12.webp", alt: "Neelkanth Group of Institutions" },
-    { src: "assets/client-logo-13.webp", alt: "Afcons Infrastructure" },
-    { src: "assets/client-logo-14.webp", alt: "Shapoorji Pallonji" },
-    { src: "assets/client-logo-15.webp", alt: "Kanakia Spaces" },
-    { src: "assets/client-logo-16.webp", alt: "Kalpataru" },
-    { src: "assets/client-logo-17.webp", alt: "Mumbai Metro" },
-    { src: "assets/client-logo-18.webp", alt: "BluPine Energy" },
-    { src: "assets/client-logo-19.webp", alt: "Peninsula Land" },
-    { src: "assets/client-logo-20.webp", alt: "Navnidhi Steel" },
-    { src: "assets/client-logo-21.webp", alt: "Thanekar Group" }
+    { src: "/assets/client-logo-01.webp", alt: "Aditya Birla Group" },
+    { src: "/assets/client-logo-02.webp", alt: "ESR" },
+    { src: "/assets/client-logo-03.webp", alt: "Nippon Express" },
+    { src: "/assets/client-logo-04.webp", alt: "Palava" },
+    { src: "/assets/client-logo-05.webp", alt: "Larsen & Toubro" },
+    { src: "/assets/client-logo-06.webp", alt: "Lodha" },
+    { src: "/assets/client-logo-07.webp", alt: "United Breweries Limited" },
+    { src: "/assets/client-logo-08.webp", alt: "Runwal" },
+    { src: "/assets/client-logo-09.webp", alt: "Sunteck" },
+    { src: "/assets/client-logo-10.webp", alt: "Anil Eye Hospital" },
+    { src: "/assets/client-logo-11.webp", alt: "Paramount" },
+    { src: "/assets/client-logo-12.webp", alt: "Neelkanth Group of Institutions" },
+    { src: "/assets/client-logo-13.webp", alt: "Afcons Infrastructure" },
+    { src: "/assets/client-logo-14.webp", alt: "Shapoorji Pallonji" },
+    { src: "/assets/client-logo-15.webp", alt: "Kanakia Spaces" },
+    { src: "/assets/client-logo-16.webp", alt: "Kalpataru" },
+    { src: "/assets/client-logo-17.webp", alt: "Mumbai Metro" },
+    { src: "/assets/client-logo-18.webp", alt: "BluPine Energy" },
+    { src: "/assets/client-logo-19.webp", alt: "Peninsula Land" },
+    { src: "/assets/client-logo-20.webp", alt: "Navnidhi Steel" },
+    { src: "/assets/client-logo-21.webp", alt: "Thanekar Group" }
   ];
 
   const sourceCards = Array.from(group.children)

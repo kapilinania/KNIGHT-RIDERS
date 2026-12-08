@@ -5,4 +5,4 @@ Disallow: /index-backup.html
 Disallow: /style-backup.css
 Disallow: /404.html
 
-Sitemap: http://krssgroupindia.com/sitemap.xml
+Sitemap: https://krssgroupindia.com/sitemap.xml

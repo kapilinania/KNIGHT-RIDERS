@@ -1,7 +1,7 @@
 /* TEAM */
 Organisation: Knight Riders Safety Solutions (KRSS)
 Location: Niharika, Thane (West), Maharashtra, India
-Website: http://krssgroupindia.com/
+Website: https://krssgroupindia.com/
 Contact: sales@krss.co.in
 
 /* SITE */
